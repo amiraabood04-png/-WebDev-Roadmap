@@ -164,3 +164,100 @@ The workflow in `.github/workflows/docker-build.yml` automatically builds the Do
 ## Attribution
 
 This project was originally bootstrapped using [Create React App](https://github.com/facebook/create-react-app). Its educational site content and Docker workflow were developed as part of the OS Lab assignment.
+
+## Production URL
+
+The WebDev Roadmap application has been successfully deployed to an AWS EC2 Virtual Private Server (VPS) using Docker.
+
+**Live Website:** http://16.170.245.143:8081
+
+**Deployment Details:**
+- Cloud Provider: Amazon Web Services (AWS)
+- Service: Amazon EC2
+- Operating System: Ubuntu Server 24.04 LTS
+- Instance Type: t3.micro
+- Region: Europe (Stockholm) – eu-north-1
+- Containerization: Docker and Docker Compose
+- Application Port: 8081
+
+## VPS Deployment Guide
+
+This section explains how to deploy WebDev Roadmap on an Ubuntu VPS.
+
+### Step 1: Create an AWS EC2 Instance
+
+1. Sign in to AWS Management Console.
+2. Open the EC2 service.
+3. Launch an Ubuntu Server 24.04 LTS instance.
+4. Select a suitable instance type, such as t3.micro.
+5. Configure the security group to allow SSH access (port 22) from an authorized source and application traffic (port 8081).
+6. Launch the instance and connect using EC2 Instance Connect or SSH.
+
+### Step 2: Install Git
+
+Update the package list and install Git if necessary:
+
+```bash
+sudo apt update
+sudo apt install -y git
+git --version
+```
+
+### Step 3: Install Docker and Docker Compose
+
+Install Docker Engine and the Docker Compose plugin using the official Ubuntu installation guide:
+
+https://docs.docker.com/engine/install/ubuntu/
+
+Verify the installation:
+
+```bash
+docker --version
+docker compose version
+sudo systemctl enable --now docker
+sudo docker info
+```
+
+### Step 4: Clone the GitHub Repository
+
+```bash
+git clone https://github.com/amiraabood04-png/-WebDev-Roadmap.git
+
+cd ./-WebDev-Roadmap
+```
+
+### Step 5: Build and Run the Application
+
+```bash
+sudo docker compose up -d --build
+```
+
+### Step 6: Verify the Container
+
+```bash
+sudo docker compose ps
+```
+
+The container should appear as running and healthy.
+
+### Step 7: Access the Website
+
+Open the following URL in a browser:
+
+http://16.170.245.143:8081
+
+The WebDev Roadmap homepage should appear.
+
+### Step 8: Stop the Application
+
+```bash
+sudo docker compose down
+```
+
+### Deployment Notes
+
+The VPS has approximately 1 GiB of RAM. A 2 GiB swap file was configured to support the Docker build process.
+
+The application runs in an Nginx container and is published through port 8081.
+
+**Note:** The public IP address may change if the EC2 instance is stopped and started again. The deployment URL must be updated if this happens.
